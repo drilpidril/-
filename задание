@@ -1,0 +1,43 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+ int number;
+ 
+ // Ввод трёхзначного числа
+ cout << "Введите трёхзначное число:";
+ cin >> number;
+ 
+ // Проверка, что число действительно трёхзначное
+ if (number < 100 || number > 999) 
+ {
+ cout << "Число должно быть трёхзначным" << endl;
+ return 1;
+}
+ 
+ // Получаем первую цифру (сотни) извлекает первую цифру (делением на 100)
+ int first_digit = number / 100;
+ 
+ // Получаем последнюю цифру (единицы) и последнюю (остатком от деления на 10)
+ int last_digit = number% 10;
+ 
+ // Сравниваем цифры и выводим результат
+ if (first_digit > last_digit) 
+ {
+ cout << "Первая цифра " << first_digit 
+ << " больше последней " << last_digit << endl;
+}
+ else if (first_digit < last_digit) 
+ {
+ cout << "Последняя цифра " << last_digit 
+ << " больше первой " << first_digit << endl;
+}
+ else 
+ {
+ cout << "Первая и последняя цифры равны " 
+ << first_digit << endl;
+}
+ 
+ return 0;
+}
